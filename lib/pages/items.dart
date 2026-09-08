@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/pages/product_detail.dart';
-import 'package:shop/utils/data.dart';
+import 'package:shop/data/data.dart';
 import 'package:shop/utils/widgets.dart';
 
 class Items extends StatefulWidget {
@@ -11,15 +11,22 @@ class Items extends StatefulWidget {
 }
 
 class _ItemsState extends State<Items> {
+  // TODO: Add state variable for selectedCategory and filteredProductsList
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // TODO: Add search and filter/sort bar (price range, ratings, latest)
+      // TODO: Wrap with RefreshIndicator for pull-to-refresh
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(
             children: [
+              // TODO: Wire category selection to filter the displayed products list
               categorie(),
+              // TODO: Display empty state widget when filtered products list is empty
+              // TODO: Implement pagination / lazy-loading for large product catalogs
               products(
                 productsList: productsList,
                 onTaped: (index) {

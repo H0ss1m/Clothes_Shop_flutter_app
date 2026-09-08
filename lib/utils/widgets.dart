@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/utils/colors.dart';
-import 'package:shop/utils/data.dart';
+import 'package:shop/data/data.dart';
 
 Widget mainButton({
   required String text,
@@ -9,6 +9,7 @@ Widget mainButton({
   Color borderColor = primaryColor,
   Color textColor = Colors.white,
   double fontSize = 18,
+  // TODO: Add isLoading flag and disabled state support with spinner indicator
 }) {
   return Row(
     children: [
@@ -37,6 +38,7 @@ Widget mainButton({
   );
 }
 
+// TODO: Refactor inputField to StatefulWidget if internal password visibility toggle state is needed
 Widget inputField({
   required TextEditingController controller,
   required String label,
@@ -71,6 +73,7 @@ Widget product({
   required String name,
   required String description,
   required String price,
+  // TODO: Add favorite toggle callback and isFavorite boolean parameter
 }) {
   return InkWell(
     onTap: onTap,
@@ -136,7 +139,7 @@ Widget product({
                     */
                     // ========= Commented because overflow =========
                     // Number of rates
-
+                    // TODO: Make reviews count responsive / flexible to prevent render overflow on smaller screens
                     // Text(
                     //   "(49 Reviews)",
                     //   style: TextStyle(fontSize: 10, color: Colors.grey),
@@ -152,6 +155,7 @@ Widget product({
   );
 }
 
+// TODO: Accept onCategorySelected callback parameter to handle filtering
 Widget categorie() {
   return SizedBox(
     height: 120,
@@ -184,13 +188,14 @@ Widget products({
   required List<Map<String, dynamic>> productsList,
   required Function(int) onTaped,
 }) {
+  // TODO: Add pagination, dynamic grid childAspectRatio based on device screen size, and empty list state
   return GridView.builder(
     physics: const NeverScrollableScrollPhysics(),
     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
       crossAxisCount: 2,
       mainAxisSpacing: 5,
       crossAxisSpacing: 5,
-      childAspectRatio: 0.5,
+      childAspectRatio: 0.49,
     ),
     itemCount: productsList.length > 5 ? 5 : productsList.length,
     shrinkWrap: true,

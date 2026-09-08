@@ -17,6 +17,8 @@ class _RegisterState extends State<Register> {
       TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
+  // TODO: Add dispose() method to dispose all TextEditingControllers
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -55,6 +57,7 @@ class _RegisterState extends State<Register> {
                   prefixIcon: Icons.person,
                   keyboardType: TextInputType.name,
                   validator: (value) {
+                    // TODO: Validate name format (minimum length, alphabetic characters only)
                     if (value == null || value.isEmpty) {
                       return "Please enter your name";
                     }
@@ -68,6 +71,7 @@ class _RegisterState extends State<Register> {
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: Icons.email,
                   validator: (value) {
+                    // TODO: Validate email format using standard regex pattern
                     if (value == null || value.isEmpty) {
                       return "Please enter your email";
                     }
@@ -81,6 +85,7 @@ class _RegisterState extends State<Register> {
                   prefixIcon: Icons.phone,
                   keyboardType: TextInputType.phone,
                   validator: (value) {
+                    // TODO: Validate phone number format and country code prefix
                     if (value == null || value.isEmpty) {
                       return "Please enter your phone number";
                     }
@@ -94,6 +99,7 @@ class _RegisterState extends State<Register> {
                   hint: "Enter your password",
                   isPassword: true,
                   validator: (value) {
+                    // TODO: Add password strength validation (minimum 8 chars, uppercase, number, symbol)
                     if (value == null || value.isEmpty) {
                       return "Please enter your password";
                     }
@@ -115,15 +121,19 @@ class _RegisterState extends State<Register> {
                     return null;
                   },
                 ),
+                // TODO: Add 'I agree to Terms & Conditions and Privacy Policy' checkbox
                 const SizedBox(height: 10),
                 mainButton(
                   text: "Register",
                   onPressed: () {
+                    // TODO: Call registration service / API, handle loading and error states, save user session
                     if (_formKey.currentState!.validate()) {
                       Navigator.pushNamed(context, "/home");
                     }
                   },
                 ),
+                // TODO: Add social registration buttons (Google, Apple, Facebook)
+                // TODO: Add 'Already have an account? Login' redirection link
               ],
             ),
           ),

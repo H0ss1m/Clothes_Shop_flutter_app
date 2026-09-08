@@ -41,6 +41,8 @@ dependencies:
   carousel_slider_plus: ^7.1.2
   iconsax_plus: ^1.0.0
   water_drop_nav_bar: ^2.2.2
+  shared_preferences: ^2.5.5
+  supabase_flutter: ^2.17.2
 
 dev_dependencies:
   flutter_test:

@@ -3,6 +3,7 @@ import 'package:shop/utils/colors.dart';
 import 'package:shop/utils/widgets.dart';
 
 class ProductDetail extends StatefulWidget {
+  // TODO: Refactor to accept a complete Product model containing ID, gallery images, rating, stock, and variations
   const ProductDetail({
     super.key,
     required this.image,
@@ -21,8 +22,10 @@ class ProductDetail extends StatefulWidget {
 
 class _ProductDetailState extends State<ProductDetail> {
   int _quantity = 1;
+  // TODO: Add state variables for selected size, color, and wishlist status
 
   void _incrementQuantity() {
+    // TODO: Verify against maximum available stock before incrementing
     setState(() {
       _quantity++;
     });
@@ -44,6 +47,7 @@ class _ProductDetailState extends State<ProductDetail> {
           onPressed: () => Navigator.pop(context),
           icon: const Icon(Icons.arrow_back_ios_new_rounded),
         ),
+        // TODO: Add actions: Favorite toggle button and Share button
         centerTitle: true,
         title: const Text(
           "Product",
@@ -58,6 +62,7 @@ class _ProductDetailState extends State<ProductDetail> {
             crossAxisAlignment: .start,
             spacing: 10,
             children: [
+              // TODO: Implement multi-image carousel slider with indicator and pinch-to-zoom
               Image.asset(
                 widget.image,
                 height: 308,
@@ -72,13 +77,22 @@ class _ProductDetailState extends State<ProductDetail> {
                 widget.description,
                 style: TextStyle(fontSize: 16, color: Colors.grey),
               ),
+              // TODO: Add Size selector widget (e.g. S, M, L, XL, XXL)
+              // TODO: Add Color swatch selection options
               _productCuantity(
                 quantity: _quantity,
                 price:widget.price.toString(),
                 incrementQuantity: _incrementQuantity,
                 decrementQuantity: _decrementQuantity,
               ),
-              mainButton(text: "Add To Cart", onPressed: () {}),
+              mainButton(
+                text: "Add To Cart",
+                onPressed: () {
+                  // TODO: Add product with chosen quantity and variants to cart provider/database and show SnackBar feedback
+                },
+              ),
+              // TODO: Add 'Buy Now' instant checkout button
+              // TODO: Add product rating summary, customer reviews section, and related products carousel
             ],
           ),
         ),

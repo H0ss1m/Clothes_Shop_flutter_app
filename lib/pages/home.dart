@@ -5,7 +5,7 @@ import 'package:shop/pages/items.dart';
 import 'package:shop/pages/product_detail.dart';
 import 'package:shop/pages/profile.dart';
 import 'package:shop/utils/colors.dart';
-import 'package:shop/utils/data.dart';
+import 'package:shop/data/data.dart';
 import 'package:shop/utils/widgets.dart';
 import 'package:water_drop_nav_bar/water_drop_nav_bar.dart';
 
@@ -63,13 +63,16 @@ class _HomeState extends State<Home> {
 
 // AppBar with logo
 PreferredSizeWidget appBar({required BuildContext context}) {
+  // TODO: Add actions to AppBar (e.g., Notification bell icon with unread badge, drawer toggle)
   return AppBar(
+    leading: const SizedBox(),
     centerTitle: true,
     title: Image.asset("assets/images/logo.png", height: 50),
   );
 }
 
 Widget _searchBar() {
+  // TODO: Attach TextEditingController, add onSubmitted search handler, and add voice search/filter suffix icon
   return TextField(
     scrollPadding: EdgeInsets.all(10),
     decoration: InputDecoration(
@@ -92,7 +95,7 @@ Widget _bannerContent() {
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
         clipBehavior: .antiAlias,
         child: Image.asset(
-          //TODO: chnage to dynamic image from database
+          // TODO: Change to dynamic image fetched from backend / CMS
           "assets/images/banner.jpg",
           height: 200,
           width: double.infinity,
@@ -107,6 +110,7 @@ Widget _bannerContent() {
 // Here you can change the banner details like discount percentage, product name, colors
 // and also the button text
 Widget _bannerDetails() {
+  // TODO: Pass promotional model / dynamic discount data as parameters
   return Padding(
     padding: const EdgeInsets.all(10.0),
     child: Column(
@@ -135,7 +139,7 @@ Widget _bannerDetails() {
         ),
         ElevatedButton(
           onPressed: () {
-            //TODO: go to products page
+            // TODO: Navigate to featured promotional products page or specific deal campaign
           },
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.transparent,
@@ -165,6 +169,7 @@ Widget _bannerDetails() {
 }
 
 Widget _banner({required CarouselSliderController controller}) {
+  // TODO: Load dynamic list of banners from API
   return Column(
     children: [
       CarouselSlider(
@@ -187,6 +192,7 @@ Widget _bottomNavigationBar({
   required PageController pageController,
   required Function(int) onItemSelected,
 }) {
+  // TODO: Add badge count to shopping cart item for active cart quantity
   return WaterDropNavBar(
     backgroundColor: Colors.white,
     onItemSelected: (index) {
@@ -221,7 +227,7 @@ Widget _bottomNavigationBar({
 Widget _floatingActionButton() {
   return FloatingActionButton(
     onPressed: () {
-      //TODO: go to cart page
+      // TODO: Navigate to Cart screen with current cart state
     },
     backgroundColor: primaryColor,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(200)),
@@ -229,7 +235,11 @@ Widget _floatingActionButton() {
   );
 }
 
-Widget _homePage({required CarouselSliderController controller,required BuildContext context}) {
+Widget _homePage({
+  required CarouselSliderController controller,
+  required BuildContext context,
+}) {
+  // TODO: Wrap with RefreshIndicator for pull-to-refresh data reloading
   return SingleChildScrollView(
     child: Padding(
       padding: const EdgeInsets.all(20.0),
@@ -242,10 +252,11 @@ Widget _homePage({required CarouselSliderController controller,required BuildCon
           categorie(),
           //Banner
           _banner(controller: controller),
+          // TODO: Add 'Flash Sale / Deal of the Day' countdown section
           //Featured Products
           products(
             onTaped: (index) {
-              //TODO: go to product details page
+              // TODO: Navigate to ProductDetail page passing complete product model
               Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -260,6 +271,7 @@ Widget _homePage({required CarouselSliderController controller,required BuildCon
             },
             productsList: productsList,
           ),
+          // TODO: Add 'Recently Viewed' or 'Trending Items' horizontal list
         ],
       ),
     ),

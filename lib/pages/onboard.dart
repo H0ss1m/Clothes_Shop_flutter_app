@@ -61,6 +61,7 @@ Widget header({required BuildContext context}) {
     children: [
       TextButton(
         onPressed: () {
+          // TODO: Persist onboarding completed status (e.g., SharedPreferences) on Skip
           // Navigate to get started page
           Navigator.pushReplacementNamed(context, '/getStart');
         },
@@ -89,7 +90,7 @@ Widget bottomBar({
       mainAxisSize: MainAxisSize.max,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        // TODO: Fix the bottom alignment
+        // TODO: Fix the bottom alignment and spacing across different screen aspect ratios
         SmoothPageIndicator(
           controller: controller, // PageController
           count: 3,
@@ -105,6 +106,7 @@ Widget bottomBar({
         TextButton(
           onPressed: () {
             if (controller.page == 2) {
+              // TODO: Persist onboarding completed status in SharedPreferences on finish
               // Navigate to get started page
               Navigator.pushReplacementNamed(context, '/getStart');
             } else {
@@ -128,6 +130,7 @@ Widget bottomBar({
   );
 }
 
+// TODO: Refactor hardcoded page widgets into a reusable OnboardingPage item model and widget
 // Page builder
 Widget buildPage(int index) {
   return index == 0

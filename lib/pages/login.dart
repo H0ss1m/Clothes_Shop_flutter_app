@@ -13,6 +13,8 @@ class _LoginState extends State<Login> {
   final TextEditingController _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
+  // TODO: Add dispose() method to dispose _emailController and _passwordController
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,6 +43,7 @@ class _LoginState extends State<Login> {
                   hint: "Enter your email",
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
+                    // TODO: Enhance validation with standard email regex check
                     if (value == null || value.isEmpty) {
                       return "Please enter your email";
                     }
@@ -56,22 +59,27 @@ class _LoginState extends State<Login> {
                   isPassword: true,
                   prefixIcon: Icons.lock,
                   validator: (value) {
+                    // TODO: Enhance validation with minimum length requirements
                     if (value == null || value.isEmpty) {
                       return "Please enter your password";
                     }
                     return null;
                   },
                 ),
+                // TODO: Add 'Forgot Password?' action button with password reset flow
+                // TODO: Add 'Remember Me' checkbox for keeping session active
                 SizedBox(height: 20),
                 mainButton(
                   text: "Login",
                   onPressed: () {
-                    //TODO: handle login
+                    // TODO: Authenticate with backend API / Firebase Auth, show loading/error states, and save session token
                     if (_formKey.currentState!.validate()) {
                       Navigator.pushReplacementNamed(context, '/home');
                     }
                   },
                 ),
+                // TODO: Add social login options (Google, Apple, Facebook)
+                // TODO: Add navigation link to Register screen if user does not have an account
               ],
             ),
           ),

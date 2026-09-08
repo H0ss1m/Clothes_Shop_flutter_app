@@ -37,6 +37,7 @@ class _GetStartState extends State<GetStart> {
               padding: EdgeInsets.all(20),
               child: Column(
                 children: [
+                  // TODO: Support internationalization (i18n) / localized strings for titles and subtext
                   Text(
                     "You want Authentic, here you go!",
                     style: TextStyle(
@@ -56,6 +57,7 @@ class _GetStartState extends State<GetStart> {
                     text: "Get Started",
                     fontSize: 23,
                     onPressed: () {
+                      // TODO: Set onboarding completed flag in SharedPreferences if not already set
                       Navigator.pushNamed(context, "/login");
                     },
                   ),
@@ -70,6 +72,7 @@ class _GetStartState extends State<GetStart> {
                       Navigator.pushNamed(context, "/register");
                     },
                   ),
+                  // TODO: Add 'Continue as Guest' button for exploring the store without authentication
                 ],
               ),
             ),
