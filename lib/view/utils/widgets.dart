@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shop/utils/colors.dart';
-import 'package:shop/data/data.dart';
+import 'package:shop/view/utils/colors.dart';
+import 'package:shop/controller/data/data.dart';
 
 Widget mainButton({
   required String text,

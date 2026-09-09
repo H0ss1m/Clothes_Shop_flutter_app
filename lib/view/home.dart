@@ -1,12 +1,13 @@
 import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
-import 'package:shop/pages/items.dart';
-import 'package:shop/pages/product_detail.dart';
-import 'package:shop/pages/profile.dart';
-import 'package:shop/utils/colors.dart';
-import 'package:shop/data/data.dart';
-import 'package:shop/utils/widgets.dart';
+import 'package:shop/controller/data/data.dart';
+import 'package:shop/view/cart.dart';
+import 'package:shop/view/items.dart';
+import 'package:shop/view/product_detail.dart';
+import 'package:shop/view/profile.dart';
+import 'package:shop/view/utils/colors.dart';
+import 'package:shop/view/utils/widgets.dart';
 import 'package:water_drop_nav_bar/water_drop_nav_bar.dart';
 
 class Home extends StatefulWidget {
@@ -54,6 +55,7 @@ class _HomeState extends State<Home> {
         children: [
           _homePage(controller: _controller, context: context),
           Items(),
+          Cart(),
           Profile(),
         ],
       ),
@@ -211,6 +213,10 @@ Widget _bottomNavigationBar({
       BarItem(
         filledIcon: IconsaxPlusBold.home_1,
         outlinedIcon: Icons.home_outlined,
+      ),
+      BarItem(
+        filledIcon: IconsaxPlusBold.bag_happy,
+        outlinedIcon: IconsaxPlusBold.bag_2,
       ),
       BarItem(
         filledIcon: IconsaxPlusBold.shopping_cart,

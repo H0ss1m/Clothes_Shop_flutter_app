@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shop/utils/widgets.dart';
+import 'package:shop/view/utils/widgets.dart';
 
 class Register extends StatefulWidget {
   const Register({super.key});

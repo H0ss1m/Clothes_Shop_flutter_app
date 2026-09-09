@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shop/utils/colors.dart';
-import 'package:shop/utils/widgets.dart';
+import 'package:shop/view/utils/colors.dart';
+import 'package:shop/view/utils/widgets.dart';
 
 class GetStart extends StatefulWidget {
   const GetStart({super.key});

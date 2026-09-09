@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:shop/data/shared_prefrences.dart';
-import 'package:shop/pages/login.dart';
-import 'package:shop/pages/get_start.dart';
-import 'package:shop/pages/onboard.dart';
-import 'package:shop/pages/register.dart';
-import 'package:shop/pages/home.dart';
+import 'package:shop/controller/data/shared_prefrences.dart';
+import 'package:shop/view/login.dart';
+import 'package:shop/view/get_start.dart';
+import 'package:shop/view/register.dart';
+import 'package:shop/view/home.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async {
@@ -25,31 +25,23 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       debugShowCheckedModeBanner: false,
+      initialRoute: '/home',
       // TODO: Configure dark theme and comprehensive color schemes / theme extensions
       theme: ThemeData(
         useMaterial3: true,
         fontFamily: GoogleFonts.montserrat().fontFamily,
       ),
       // TODO: Check authentication state / token persistence to navigate directly to Home if logged in
-      home: FutureBuilder<bool>(
-        future: SharedPrefrencesData().getOnBoarding(),
-        builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            return snapshot.data! ? Onboard() : GetStart();
-          } else {
-            return Onboard();
-          }
-        },
-      ),
+      home: Home(),
       // TODO: Register remaining named routes (e.g., '/cart', '/productDetail', '/checkout', '/settings')
-      routes: {
-        '/getStart': (context) => GetStart(),
-        '/login': (context) => Login(),
-        '/register': (context) => Register(),
-        '/home': (context) => Home(),
-      },
+      getPages: [
+        GetPage(name: '/', page: () => GetStart()),
+        GetPage(name: '/login', page: () => Login()),
+        GetPage(name: '/register', page: () => Register()),
+        GetPage(name: '/home', page: () => Home()),
+      ],
     );
   }
 }

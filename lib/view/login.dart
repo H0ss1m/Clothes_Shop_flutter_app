@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shop/utils/widgets.dart';
+import 'package:get/get.dart';
+import 'package:shop/view/utils/widgets.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -74,7 +75,7 @@ class _LoginState extends State<Login> {
                   onPressed: () {
                     // TODO: Authenticate with backend API / Firebase Auth, show loading/error states, and save session token
                     if (_formKey.currentState!.validate()) {
-                      Navigator.pushReplacementNamed(context, '/home');
+                      Get.offAllNamed('/Home');
                     }
                   },
                 ),

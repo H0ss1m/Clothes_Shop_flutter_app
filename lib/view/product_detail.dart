@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shop/utils/colors.dart';
-import 'package:shop/utils/widgets.dart';
+import 'package:shop/view/utils/colors.dart';
+import 'package:shop/view/utils/widgets.dart';
 
 class ProductDetail extends StatefulWidget {
   // TODO: Refactor to accept a complete Product model containing ID, gallery images, rating, stock, and variations

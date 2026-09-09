@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:shop/pages/product_detail.dart';
-import 'package:shop/data/data.dart';
-import 'package:shop/utils/widgets.dart';
+import 'package:shop/controller/data/data.dart';
+import 'package:shop/view/product_detail.dart';
+import 'package:shop/view/utils/widgets.dart';
 
 class Items extends StatefulWidget {
   const Items({super.key});
