@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/model/product_model.dart';
 import 'package:shop/view/utils/colors.dart';
 import 'package:shop/controller/data/data.dart';
 
@@ -86,6 +87,7 @@ Widget product({
           Container(
             clipBehavior: .antiAlias,
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
+            // TODO: Use Image.network instead of Image.asset
             child: Image.asset(
               image,
               height: 196,
@@ -185,7 +187,7 @@ Widget categorie() {
 }
 
 Widget products({
-  required List<Map<String, dynamic>> productsList,
+  required List<ProductModel> productsList,
   required Function(int) onTaped,
 }) {
   // TODO: Add pagination, dynamic grid childAspectRatio based on device screen size, and empty list state
@@ -201,10 +203,10 @@ Widget products({
     shrinkWrap: true,
     itemBuilder: (context, index) {
       return product(
-        image: productsList[index]["image"],
-        name: productsList[index]["name"],
-        description: productsList[index]["description"],
-        price: productsList[index]["price"],
+        image: productsList[index].image,
+        name: productsList[index].name,
+        description: productsList[index].description,
+        price: productsList[index].price.toString(),
         onTap: () => onTaped(index),
       );
     },

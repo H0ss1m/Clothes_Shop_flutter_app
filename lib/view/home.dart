@@ -1,7 +1,9 @@
 import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:shop/controller/data/data.dart';
+import 'package:shop/controller/home_controller.dart';
 import 'package:shop/view/cart.dart';
 import 'package:shop/view/items.dart';
 import 'package:shop/view/product_detail.dart';
@@ -10,50 +12,26 @@ import 'package:shop/view/utils/colors.dart';
 import 'package:shop/view/utils/widgets.dart';
 import 'package:water_drop_nav_bar/water_drop_nav_bar.dart';
 
-class Home extends StatefulWidget {
+class Home extends StatelessWidget {
   const Home({super.key});
 
   @override
-  State<Home> createState() => _HomeState();
-}
-
-class _HomeState extends State<Home> {
-  final CarouselSliderController _controller = CarouselSliderController();
-  int _selectedIndex = 0;
-  final PageController _pageController = PageController(initialPage: 0);
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
-  }
-
-  void _onItemSelected(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-    _pageController.animateToPage(
-      _selectedIndex,
-      duration: const Duration(milliseconds: 400),
-      curve: Curves.easeOutQuad,
-    );
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final Controller controller = Get.put(Controller());
     return Scaffold(
       appBar: appBar(context: context),
-      floatingActionButton: _floatingActionButton(),
-      bottomNavigationBar: _bottomNavigationBar(
-        onItemSelected: _onItemSelected,
-        pageController: _pageController,
-        selectedIndex: _selectedIndex,
-      ),
+      // floatingActionButton: _floatingActionButton(),
+      bottomNavigationBar: Obx(() {
+        return _bottomNavigationBar(
+          onItemSelected: controller.onItemSelected,
+          selectedIndex: controller.selectedIndex.value,
+        );
+      }),
       body: PageView(
-        controller: _pageController,
+        controller: controller.pageController,
         physics: const NeverScrollableScrollPhysics(),
         children: [
-          _homePage(controller: _controller, context: context),
+          _homePage(controller: controller.controller, context: context),
           Items(),
           Cart(),
           Profile(),
@@ -90,54 +68,71 @@ Widget _searchBar() {
 }
 
 // Here you can change the banner content like background photo
-Widget _bannerContent() {
+Widget _bannerContent({
+  required String image,
+  required String title,
+  required String subTitle,
+}) {
   return Stack(
     children: [
       Container(
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
         clipBehavior: .antiAlias,
+        // TODO: change image to Image.network
         child: Image.asset(
-          // TODO: Change to dynamic image fetched from backend / CMS
-          "assets/images/banner.jpg",
+          image,
           height: 200,
           width: double.infinity,
           fit: BoxFit.cover,
         ),
       ),
-      _bannerDetails(),
+      _bannerDetails(image: image, title: title, subTitle: subTitle),
     ],
   );
 }
 
 // Here you can change the banner details like discount percentage, product name, colors
 // and also the button text
-Widget _bannerDetails() {
+Widget _bannerDetails({
+  required String image,
+  required String title,
+  required String subTitle,
+}) {
   // TODO: Pass promotional model / dynamic discount data as parameters
   return Padding(
     padding: const EdgeInsets.all(10.0),
     child: Column(
       mainAxisAlignment: .center,
+      crossAxisAlignment: .start,
       children: [
-        Column(
-          crossAxisAlignment: .start,
-          children: [
-            Text(
-              "50-40% OFF",
-              style: TextStyle(
-                fontSize: 24,
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
+        SizedBox(
+          width: Get.width * 0.5,
+          child: Column(
+            crossAxisAlignment: .start,
+            children: [
+              Text(
+                title,
+                style: TextStyle(
+                  fontSize: 24,
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
-            Text(
-              "Now in (product)",
-              style: TextStyle(fontSize: 18, color: Colors.white),
-            ),
-            Text(
-              "All colours",
-              style: TextStyle(fontSize: 18, color: Colors.white),
-            ),
-          ],
+              Text(
+                subTitle,
+                style: TextStyle(
+                  fontSize: 18,
+                  color: Colors.white,
+                  overflow: .ellipsis,
+                ),
+                maxLines: 2,
+              ),
+              // Text(
+              //   "",
+              //   style: TextStyle(fontSize: 18, color: Colors.white, overflow: .fade),
+              // ),
+            ],
+          ),
         ),
         ElevatedButton(
           onPressed: () {
@@ -183,7 +178,24 @@ Widget _banner({required CarouselSliderController controller}) {
           viewportFraction: 1,
           enlargeCenterPage: true,
         ),
-        items: [_bannerContent(), _bannerContent(), _bannerContent()],
+        items: [
+          // TODO: Change this data to dynamic data from backend
+          _bannerContent(
+            image: "assets/images/banner.jpg",
+            title: "50-40% OFF",
+            subTitle: "Now in (product) \n All colours",
+          ),
+          _bannerContent(
+            image: "assets/images/banner.jpg",
+            title: "50-40% OFF",
+            subTitle: "Now in (product) \n All colours",
+          ),
+          _bannerContent(
+            image: "assets/images/banner.jpg",
+            title: "50-40% OFF",
+            subTitle: "Now in (product) \n All colours",
+          ),
+        ],
       ),
     ],
   );
@@ -191,7 +203,6 @@ Widget _banner({required CarouselSliderController controller}) {
 
 Widget _bottomNavigationBar({
   required int selectedIndex,
-  required PageController pageController,
   required Function(int) onItemSelected,
 }) {
   // TODO: Add badge count to shopping cart item for active cart quantity
@@ -199,11 +210,6 @@ Widget _bottomNavigationBar({
     backgroundColor: Colors.white,
     onItemSelected: (index) {
       onItemSelected(index);
-      pageController.animateToPage(
-        index,
-        duration: const Duration(milliseconds: 400),
-        curve: Curves.easeOutQuad,
-      );
     },
     selectedIndex: selectedIndex,
     waterDropColor: primaryColor,
@@ -263,15 +269,12 @@ Widget _homePage({
           products(
             onTaped: (index) {
               // TODO: Navigate to ProductDetail page passing complete product model
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => ProductDetail(
-                    image: productsList[index]["image"],
-                    name: productsList[index]["name"],
-                    description: productsList[index]["description"],
-                    price: productsList[index]["price"],
-                  ),
+              Get.to(
+                ProductDetail(
+                  image: productsList[index].image,
+                  name: productsList[index].name,
+                  description: productsList[index].description,
+                  price: productsList[index].price.toString(),
                 ),
               );
             },

@@ -34,10 +34,10 @@ class _ItemsState extends State<Items> {
                     context,
                     MaterialPageRoute(
                       builder: (context) => ProductDetail(
-                        image: productsList[index]["image"],
-                        name: productsList[index]["name"],
-                        description: productsList[index]["description"],
-                        price: productsList[index]["price"],
+                        image: productsList[index].image,
+                        name: productsList[index].name,
+                        description: productsList[index].description,
+                        price: productsList[index].price.toString(),
                       ),
                     ),
                   );
