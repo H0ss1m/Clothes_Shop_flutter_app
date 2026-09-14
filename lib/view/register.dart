@@ -17,7 +17,15 @@ class _RegisterState extends State<Register> {
       TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
-  // TODO: Add dispose() method to dispose all TextEditingControllers
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

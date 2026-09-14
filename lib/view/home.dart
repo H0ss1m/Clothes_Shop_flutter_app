@@ -2,14 +2,14 @@ import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
-import 'package:shop/controller/data/data.dart';
-import 'package:shop/controller/home_controller.dart';
+import 'package:shop/controller/controller.dart';
 import 'package:shop/view/cart.dart';
 import 'package:shop/view/items.dart';
 import 'package:shop/view/product_detail.dart';
 import 'package:shop/view/profile.dart';
 import 'package:shop/view/utils/colors.dart';
 import 'package:shop/view/utils/widgets.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:water_drop_nav_bar/water_drop_nav_bar.dart';
 
 class Home extends StatelessWidget {
@@ -31,7 +31,7 @@ class Home extends StatelessWidget {
         controller: controller.pageController,
         physics: const NeverScrollableScrollPhysics(),
         children: [
-          _homePage(controller: controller.controller, context: context),
+          _homePage(controller: controller, context: context),
           Items(),
           Cart(),
           Profile(),
@@ -165,12 +165,12 @@ Widget _bannerDetails({
   );
 }
 
-Widget _banner({required CarouselSliderController controller}) {
+Widget _banner() {
   // TODO: Load dynamic list of banners from API
   return Column(
     children: [
       CarouselSlider(
-        controller: controller,
+        // controller: controller,
         options: CarouselOptions(
           height: 200.0,
           autoPlay: true,
@@ -236,52 +236,72 @@ Widget _bottomNavigationBar({
   );
 }
 
-Widget _floatingActionButton() {
-  return FloatingActionButton(
-    onPressed: () {
-      // TODO: Navigate to Cart screen with current cart state
-    },
-    backgroundColor: primaryColor,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(200)),
-    child: Icon(IconsaxPlusBold.shopping_bag, color: Colors.white),
-  );
-}
+// Widget _floatingActionButton() {
+//   return FloatingActionButton(
+//     onPressed: () {
+//       // TODO: Navigate to Cart screen with current cart state
+//     },
+//     backgroundColor: primaryColor,
+//     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(200)),
+//     child: Icon(IconsaxPlusBold.shopping_bag, color: Colors.white),
+//   );
+// }
 
 Widget _homePage({
-  required CarouselSliderController controller,
+  required Controller controller,
   required BuildContext context,
 }) {
-  // TODO: Wrap with RefreshIndicator for pull-to-refresh data reloading
-  return SingleChildScrollView(
-    child: Padding(
-      padding: const EdgeInsets.all(20.0),
-      child: Column(
-        spacing: 10,
-        children: [
-          //Search Field
-          _searchBar(),
-          //Categories
-          categorie(),
-          //Banner
-          _banner(controller: controller),
-          // TODO: Add 'Flash Sale / Deal of the Day' countdown section
-          //Featured Products
-          products(
-            onTaped: (index) {
-              // TODO: Navigate to ProductDetail page passing complete product model
-              Get.to(
-                ProductDetail(
-                  image: productsList[index].image,
-                  name: productsList[index].name,
-                  description: productsList[index].description,
-                  price: productsList[index].price.toString(),
+  return RefreshIndicator(
+    onRefresh: () async {
+      controller.productsList.clear();
+      controller.categoriesList.clear();
+      controller.onLoad.value = true;
+      await controller.getProductsList();
+      controller.categoryLoading.value = true;
+      await controller.getCategoriesList();
+    },
+    child: SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          spacing: 10,
+          children: [
+            //Search Field
+            _searchBar(),
+            //Categories
+            Obx(
+              () => Skeletonizer(
+                enabled: controller.categoryLoading.value,
+                effect: ShimmerEffect(),
+                child: categorie(
+                  categoryLoading: controller.categoryLoading.value,
+                  categoriesList: controller.categoriesList,
                 ),
-              );
-            },
-            productsList: productsList,
-          ),
-          // TODO: Add 'Recently Viewed' or 'Trending Items' horizontal list
-        ],
+              ),
+            ),
+            //Banner
+            _banner(),
+            //Featured Products
+            Obx(
+              () => Skeletonizer(
+                enabled: controller.onLoad.value,
+                child: products(
+                  onTaped: (index) {
+                    Get.to(
+                      ProductDetail(
+                        image: controller.productsList[index].image,
+                        name: controller.productsList[index].name,
+                        description: controller.productsList[index].description,
+                        price: controller.productsList[index].price.toString(),
+                      ),
+                    );
+                  },
+                  productsList: controller.productsList,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     ),
   );

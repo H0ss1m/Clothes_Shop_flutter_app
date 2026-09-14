@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shop/controller/data/shared_prefrences.dart';
-import 'package:shop/controller/home_controller.dart';
+import 'package:shop/controller/controller.dart';
 import 'package:shop/view/login.dart';
 import 'package:shop/view/get_start.dart';
 import 'package:shop/view/register.dart';

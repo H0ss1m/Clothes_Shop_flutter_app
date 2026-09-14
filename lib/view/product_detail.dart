@@ -62,13 +62,8 @@ class _ProductDetailState extends State<ProductDetail> {
             crossAxisAlignment: .start,
             spacing: 10,
             children: [
-              // TODO: Implement multi-image carousel slider with indicator and pinch-to-zoom
-              Image.asset(
-                widget.image,
-                height: 308,
-                width: double.infinity,
-                fit: BoxFit.contain,
-              ),
+              // Product Image with fallback
+              _buildDetailImage(widget.image),
               Text(
                 widget.name,
                 style: TextStyle(fontSize: 20, fontWeight: .bold),
@@ -142,5 +137,61 @@ Widget _productCuantity({
         ],
       ),
     ],
+  );
+}
+
+Widget _buildDetailImage(String image) {
+  if (image.isEmpty) {
+    return Container(
+      height: 308,
+      width: double.infinity,
+      color: Colors.grey.shade100,
+      child: const Icon(Icons.image_not_supported_outlined, size: 64, color: Colors.grey),
+    );
+  }
+  if (image.startsWith('http://') || image.startsWith('https://')) {
+    return Image.network(
+      image,
+      height: 308,
+      width: double.infinity,
+      fit: BoxFit.contain,
+      loadingBuilder: (context, child, loadingProgress) {
+        if (loadingProgress == null) return child;
+        return Container(
+          height: 308,
+          width: double.infinity,
+          color: Colors.grey.shade100,
+          child: const Center(
+            child: SizedBox(
+              width: 32,
+              height: 32,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+          ),
+        );
+      },
+      errorBuilder: (context, error, stackTrace) {
+        return Container(
+          height: 308,
+          width: double.infinity,
+          color: Colors.grey.shade100,
+          child: const Icon(Icons.broken_image_outlined, size: 64, color: Colors.grey),
+        );
+      },
+    );
+  }
+  return Image.asset(
+    image,
+    height: 308,
+    width: double.infinity,
+    fit: BoxFit.contain,
+    errorBuilder: (context, error, stackTrace) {
+      return Container(
+        height: 308,
+        width: double.infinity,
+        color: Colors.grey.shade100,
+        child: const Icon(Icons.broken_image_outlined, size: 64, color: Colors.grey),
+      );
+    },
   );
 }

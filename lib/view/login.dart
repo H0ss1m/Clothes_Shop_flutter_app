@@ -14,7 +14,12 @@ class _LoginState extends State<Login> {
   final TextEditingController _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
-  // TODO: Add dispose() method to dispose _emailController and _passwordController
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +35,7 @@ class _LoginState extends State<Login> {
               spacing: 10,
               children: [
                 Text(
-                  "Wecome",
+                  "Welcome",
                   style: TextStyle(fontSize: 36, fontWeight: FontWeight.bold),
                 ),
                 Text(
@@ -75,7 +80,7 @@ class _LoginState extends State<Login> {
                   onPressed: () {
                     // TODO: Authenticate with backend API / Firebase Auth, show loading/error states, and save session token
                     if (_formKey.currentState!.validate()) {
-                      Get.offAllNamed('/Home');
+                      Get.offAllNamed('/home');
                     }
                   },
                 ),
