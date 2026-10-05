@@ -11,6 +11,8 @@ Widget mainButton({
   Color borderColor = primaryColor,
   Color textColor = Colors.white,
   double fontSize = 18,
+  double maxHeight = 50,
+  double maxWidth = double.infinity,
   // TODO: Add isLoading flag and disabled state support with spinner indicator
 }) {
   return Row(
@@ -18,6 +20,7 @@ Widget mainButton({
       Expanded(
         child: ElevatedButton(
           style: ElevatedButton.styleFrom(
+            minimumSize: Size(maxWidth, maxHeight),
             backgroundColor: backgroundColor,
             side: BorderSide(color: borderColor, width: 2),
             padding: EdgeInsets.symmetric(horizontal: 40, vertical: 15),
@@ -108,7 +111,10 @@ Widget product({
                     name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   // Description
                   Text(
@@ -135,7 +141,10 @@ Widget product({
                           const SizedBox(width: 2),
                           const Text(
                             "4.9",
-                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ],
                       ),
@@ -157,7 +166,11 @@ Widget _buildImage(String image, {double? height}) {
       height: height,
       width: double.infinity,
       color: Colors.grey.shade100,
-      child: const Icon(Icons.image_not_supported_outlined, size: 36, color: Colors.grey),
+      child: const Icon(
+        Icons.image_not_supported_outlined,
+        size: 36,
+        color: Colors.grey,
+      ),
     );
   }
   if (image.startsWith('http://') || image.startsWith('https://')) {
@@ -186,7 +199,11 @@ Widget _buildImage(String image, {double? height}) {
           height: height,
           width: double.infinity,
           color: Colors.grey.shade100,
-          child: const Icon(Icons.broken_image_outlined, size: 36, color: Colors.grey),
+          child: const Icon(
+            Icons.broken_image_outlined,
+            size: 36,
+            color: Colors.grey,
+          ),
         );
       },
     );
@@ -201,14 +218,21 @@ Widget _buildImage(String image, {double? height}) {
         height: height,
         width: double.infinity,
         color: Colors.grey.shade100,
-        child: const Icon(Icons.broken_image_outlined, size: 36, color: Colors.grey),
+        child: const Icon(
+          Icons.broken_image_outlined,
+          size: 36,
+          color: Colors.grey,
+        ),
       );
     },
   );
 }
 
 // TODO: Accept onCategorySelected callback parameter to handle filtering
-Widget categorie({required bool categoryLoading, required List<Categories> categoriesList}) {
+Widget categorie({
+  required bool categoryLoading,
+  required List<Categories> categoriesList,
+}) {
   return Skeletonizer(
     enabled: categoryLoading,
     child: SizedBox(
@@ -221,9 +245,10 @@ Widget categorie({required bool categoryLoading, required List<Categories> categ
           final catImage = categoriesList[index].image;
           final ImageProvider? provider = catImage.isEmpty
               ? null
-              : (catImage.startsWith('http://') || catImage.startsWith('https://')
-                  ? NetworkImage(catImage)
-                  : AssetImage(catImage) as ImageProvider);
+              : (catImage.startsWith('http://') ||
+                        catImage.startsWith('https://')
+                    ? NetworkImage(catImage)
+                    : AssetImage(catImage) as ImageProvider);
 
           return Container(
             margin: EdgeInsets.all(10),
@@ -233,7 +258,11 @@ Widget categorie({required bool categoryLoading, required List<Categories> categ
                   backgroundImage: provider,
                   radius: 35,
                   child: provider == null
-                      ? const Icon(Icons.category_outlined, size: 30, color: Colors.grey)
+                      ? const Icon(
+                          Icons.category_outlined,
+                          size: 30,
+                          color: Colors.grey,
+                        )
                       : null,
                 ),
                 Text(

@@ -47,7 +47,15 @@ PreferredSizeWidget appBar({required BuildContext context}) {
   return AppBar(
     leading: const SizedBox(),
     centerTitle: true,
-    title: Image.asset("assets/images/logo.png", height: 50),
+    // title: Image.asset("assets/images/logo.png", height: 50,),
+    title: Text(
+      'RUI',
+      style: TextStyle(
+        fontSize: 32,
+        color: primaryColor,
+        fontWeight: FontWeight.bold,
+      ),
+    ),
   );
 }
 
@@ -76,7 +84,10 @@ Widget _bannerContent({
   return Stack(
     children: [
       Container(
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          color: primaryColor.withValues(alpha: 0.5),
+        ),
         clipBehavior: .antiAlias,
         // TODO: change image to Image.network
         child: Image.asset(

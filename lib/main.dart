@@ -28,18 +28,18 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: '/home',
-      // TODO: Configure dark theme and comprehensive color schemes / theme extensions
+      initialRoute: '/',
       theme: ThemeData(
         useMaterial3: true,
         fontFamily: GoogleFonts.montserrat().fontFamily,
       ),
+      home: Home(),
       // TODO: Register remaining named routes (e.g., '/cart', '/productDetail', '/checkout', '/settings')
       getPages: [
-        GetPage(name: '/', page: () => GetStart()),
+        GetPage(name: '/getStart', page: () => GetStart()),
         GetPage(name: '/login', page: () => Login()),
         GetPage(name: '/register', page: () => Register()),
-        GetPage(name: '/home', page: () => Home(), binding: HomeBinding()),
+        GetPage(name: '/', page: () => Home(), binding: HomeBinding()),
       ],
     );
   }
